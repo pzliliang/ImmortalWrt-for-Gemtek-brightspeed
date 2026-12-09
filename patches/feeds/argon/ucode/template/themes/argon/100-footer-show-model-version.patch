@@ -1,18 +1,12 @@
 From: naoki66 <naoki66@qq.com>
-Subject: [PATCH] argon: keep only the firmware version in the footers
+Subject: [PATCH] argon: rebase footer patch onto current master
 
-Drop the trailing DISTRIB_REVISION from the footer/login footer so it no
-longer repeats the build date and commit already contained in VERSION, and
-drop the "Powered by LuCI" and "ArgonTheme" entries with their separators
-so the footers only show the firmware version. Point that version line at
-the naoki66 release downloads page instead of version.disturl.
+Keep only the firmware version in the footers (naoki66 style). Rebased
+onto current jerrykuku master where footer_login.ut close tag changed.
 
-Both footer files are touched by every footer change, so the two edits are
-kept in a single patch: two patches over the same hunks cannot be applied
-idempotently by scripts/apply-feed-patches.sh.
 ---
 diff --git a/ucode/template/themes/argon/footer.ut b/ucode/template/themes/argon/footer.ut
-index 58a5bdc..6fb7e6a 100644
+index d2413d8..d0a74ca 100644
 --- a/ucode/template/themes/argon/footer.ut
 +++ b/ucode/template/themes/argon/footer.ut
 @@ -19,15 +19,7 @@
@@ -33,7 +27,7 @@ index 58a5bdc..6fb7e6a 100644
  				<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
  			</div>
 diff --git a/ucode/template/themes/argon/footer_login.ut b/ucode/template/themes/argon/footer_login.ut
-index d2e6142..1689121 100644
+index e213006..36e16c2 100644
 --- a/ucode/template/themes/argon/footer_login.ut
 +++ b/ucode/template/themes/argon/footer_login.ut
 @@ -18,15 +18,10 @@
@@ -52,5 +46,5 @@ index d2e6142..1689121 100644
 -	<a href="{{ version.disturl }}" target="_blank" title="{{ entityencode(firmware_info, true) }}">{{ firmware_info }}</a>
 +	<a href="https://github.com/naoki66/ImmortalWrt-for-Gemtek-brightspeed/releases" target="_blank" title="{{ entityencode(firmware_info, true) }}">{{ firmware_info }}</a>
  </footer>
- </div>
+ </main>
  </div>

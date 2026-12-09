@@ -34,7 +34,7 @@ Signed-off-by: naoki66 <naoki66@qq.com>
  		u32 val[3];
 --- a/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
 +++ b/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
-@@ -167,11 +167,14 @@ static int airoha_ppe_debugfs_foe_show(struct seq_file *m, void *private,
+@@ -167,11 +167,17 @@ static int airoha_ppe_debugfs_foe_show(struct seq_file *m, void *private,
  		*((__be32 *)h_source) = cpu_to_be32(l2->src_mac_hi);
  
  		seq_printf(m, " eth=%pM->%pM etype=%04x data=%08x"
@@ -45,6 +45,9 @@ Signed-off-by: naoki66 <naoki66@qq.com>
 -			   l2->vlan1, l2->vlan2, hwe->ib1, ib2,
 -			   stats.packets, stats.bytes);
 +			   l2->vlan1, l2->vlan2, hwe->ib1, ib2);
++	/* forward declaration: definition is later in this file */
++	static bool airoha_ppe_flow_stats_available(struct airoha_ppe *ppe);
++
 +		if (airoha_ppe_flow_stats_available(ppe))
 +			seq_printf(m, " packets=%llu bytes=%llu\n",
 +				   stats.packets, stats.bytes);
